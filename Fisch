@@ -1,0 +1,196 @@
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/KAN-FISCH/tesss/refs/heads/main/shieldguiee.lua"))()
+
+-- Create Window
+local Window = Library:CreateWindow({
+    Title = "Gen Hub",
+    Description = "|| Freemium ||",
+    ["Tab Width"] = 120,
+    SizeUi = UDim2.fromOffset(530, 322)
+})
+
+-- Create Tabs
+local InfoTab = Window:CreateTab({
+    Name = "Info",
+    Icon = "rbxassetid://10734950309"
+})
+
+local FishingTab = Window:CreateTab({
+    Name = "Main",
+    Icon = "rbxassetid://10747374131"
+})
+
+local ShopTab = Window:CreateTab({
+    Name = "Shop",
+    Icon = "rbxassetid://10734952273"
+})
+
+local AutoTab = Window:CreateTab({
+    Name = "Automatically",
+    Icon = "rbxassetid://10734896206"
+})
+
+local TradingTab = Window:CreateTab({
+    Name = "Trading",
+    Icon = "rbxassetid://10747372992"
+})
+
+local TeleportsTab = Window:CreateTab({
+    Name = "Teleports",
+    Icon = "rbxassetid://10734949856"
+})
+
+local MiscTab = Window:CreateTab({
+    Name = "Misc",
+    Icon = "rbxassetid://10734949856"
+})
+
+-- INFO TAB
+local InfoSection = InfoTab:AddSection("Welcome to SorbHub", true)
+
+InfoSection:AddParagraph({
+    Title = "Information",
+    Content = "Welcome to red(\"SorbHub Premium\")! This is a fishing script with UI only mode."
+})
+
+InfoSection:AddSeperator({
+    Title = "Version Info"
+})
+
+InfoSection:AddParagraph({
+    Title = "Version",
+    Content = "Current version: green(\"1.0.0\")\nExecutor: blue(\"Delta\")"
+})
+
+
+-- AUTOMATICALLY TAB
+local AutoSection = AutoTab:AddSection("Auto Features", true)
+
+AutoSection:AddButton({
+    Title = "Enable All Auto",
+    Content = "Enable all automatic features at once",
+    Icon = "rbxassetid://10734896206",
+    Callback = function()
+        print("[SorbHub] Enabling all auto features...")
+        -- Add logic to enable all auto features
+    end
+})
+
+AutoSection:AddButton({
+    Title = "Disable All Auto",
+    Content = "Disable all automatic features at once",
+    Icon = "rbxassetid://10734896206",
+    Callback = function()
+        print("[SorbHub] Disabling all auto features...")
+        -- Add logic to disable all auto features
+    end
+})
+
+-- TRADING TAB
+local TradingSection = TradingTab:AddSection("Trading", true)
+
+TradingSection:AddButton({
+    Title = "Open Trading",
+    Content = "Open the trading menu",
+    Icon = "rbxassetid://10747372992",
+    Callback = function()
+        print("[SorbHub] Opening trading...")
+        -- Add trading logic here
+    end
+})
+
+TradingSection:AddParagraph({
+    Title = "Trading Info",
+    Content = "Trading features coming soon!"
+})
+
+-- TELEPORTS TAB
+local TeleportSection = TeleportsTab:AddSection("Teleport Locations", true)
+
+TeleportSection:AddButton({
+    Title = "Teleport to Spawn",
+    Content = "Teleport to spawn location",
+    Icon = "rbxassetid://10734949856",
+    Callback = function()
+        print("[SorbHub] Teleporting to spawn...")
+        -- Add teleport logic here
+    end
+})
+
+TeleportSection:AddButton({
+    Title = "Teleport to Brainrot Area",
+    Content = "Teleport to fishing area",
+    Icon = "rbxassetid://10734949856",
+    Callback = function()
+        print("[SorbHub] Teleporting to fishing area...")
+        -- Add teleport logic here
+    end
+}) 
+
+-- MISC TAB
+local MiscSection = MiscTab:AddSection("Miscellaneous", true)
+
+MiscSection:AddToggle({
+    Title = "Anti AFK",
+    Content = "Prevent getting kicked for being AFK",
+    Default = true,
+    Callback = function(value)
+        print("[SorbHub] Anti AFK:", value)
+        if value then
+            local VirtualUser = game:GetService("VirtualUser")
+            game.Players.LocalPlayer.Idled:Connect(function()
+                VirtualUser:CaptureController()
+                VirtualUser:ClickButton2(Vector2.new())
+            end)
+        end
+    end
+})
+
+MiscSection:AddButton({
+    Title = "Rejoin Server",
+    Content = "Rejoin the current server",
+    Icon = "rbxassetid://10734949856",
+    Callback = function()
+        print("[SorbHub] Rejoining server...")
+        game:GetService("TeleportService"):Teleport(game.PlaceId, game.Players.LocalPlayer)
+    end
+})
+
+local SettingsSection = MiscTab:AddSection("Settings", false)
+
+SettingsSection:AddSlider({
+    Title = "UI Scale",
+    Content = "Adjust UI size",
+    Increment = 1,
+    Min = 80,
+    Max = 120,
+    Default = 100,
+    Callback = function(value)
+        print("[SorbHub] UI Scale:", value)
+        -- Add UI scale logic here
+    end
+})
+
+SettingsSection:AddInput({
+    Title = "Custom Value",
+    Content = "Enter a custom value",
+    Default = "",
+    Callback = function(value)
+        print("[SorbHub] Custom Value:", value)
+        -- Add custom value logic here
+    end
+})
+
+-- Success Notification
+Library:SetNotification({
+    Title = "SorbHub",
+    Description = "Loaded!",
+    Content = "SorbHub has been loaded successfully. Version 1.0.0",
+    Time = 0.5,
+    Delay = 3
+})
+
+print("=================================")
+print("MyHub UI loaded successfully!")
+print("Version: 1.0.0")
+print("Based on: Shield Team UI Library")
+print("=================================")
